@@ -211,7 +211,10 @@ class parser:
         #if all previous checks failed, raise a parseError
         raise ParseError(token.line, "PRINT, INT, FLOAT, VARIABLE, LEFTPARENTHESIS", token.data)
 
-
+#function to call the parser on a tokenstream
+def parse(tokenStream):
+    p = parser(tokenStream)
+    return p.program()
 
 #function that returns the tree in a readable manner, used for bug testing
 def ASTtostr(node, depth=0):
