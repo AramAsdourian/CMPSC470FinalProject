@@ -7,6 +7,7 @@
 ################################################################################
 
 from Scanner import scanner
+from Parser import parser, ASTtostr
 
 #TEMPORARY INPUT UNTIL REPL IS COMPLETED
 input = open("test.txt", "r")
@@ -14,5 +15,8 @@ input = input.read()
 
 #Step 1, scanner
 tokenStream = scanner(input)
+#print(tokenStream)
 
 #Step 2, parser
+p = parser(tokenStream)
+#print(ASTtostr(p.program()))
