@@ -35,7 +35,7 @@ GRAMMAR = [
     ("INT", r"[0-9]+"),
     ("FLOAT", r"[0-9]*\.[0-9]+"),
     ("ASSIGNMENT", r"="),
-    ("ADDITION", r"\+"),
+    ("ADD", r"\+"),
     ("SUBTRACT", r"\-"),
     ("MULTIPLY", r"\*"),
     ("DIVIDE", r"\/"),
