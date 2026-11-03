@@ -7,7 +7,7 @@
 ################################################################################
 
 from Scanner import scanner
-from Parser import parser, ASTtostr
+from Parser import parser, ASTtostr, parse
 
 #TEMPORARY INPUT UNTIL REPL IS COMPLETED
 input = open("test.txt", "r")
