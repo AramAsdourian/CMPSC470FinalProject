@@ -18,5 +18,5 @@ tokenStream = scanner(input)
 #print(tokenStream)
 
 #Step 2, parser
-p = parser(tokenStream)
-#print(ASTtostr(p.program()))
+AST = parse(tokenStream)
+#print(ASTtostr(AST))
