@@ -48,7 +48,6 @@ GRAMMAR = [
     ("SEMICOLON", r";")
           ]
 #a master grammar that combines all the previously listed grammars
-#I referenced the example code provided by professor ennoure to learn how to create the master regex
 MASTER = re.compile("|".join("(?P<%s>%s)" % g for g in GRAMMAR))
 
 
