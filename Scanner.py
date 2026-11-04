@@ -32,8 +32,8 @@ class Token:
 
 #the tokens and grammar for the calc language
 GRAMMAR = [
-    ("INT", r"[0-9]+"),
     ("FLOAT", r"[0-9]*\.[0-9]+"),
+    ("INT", r"[0-9]+"),
     ("ASSIGNMENT", r"="),
     ("ADD", r"\+"),
     ("SUBTRACT", r"\-"),
