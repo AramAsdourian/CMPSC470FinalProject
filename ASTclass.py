@@ -7,6 +7,8 @@
 ################################################################################
 
 #custom nodes for the AST
+#variables in the init are set by the parser
+#variables with None are set by the semantic analyzer
 class printNode:
     def __init__(self, value, line):
         self.value = value
