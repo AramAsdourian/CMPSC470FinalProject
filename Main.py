@@ -7,7 +7,8 @@
 ################################################################################
 
 from Scanner import scanner
-from Parser import parser, ASTtostr, parse
+from Parser import ASTtostr, parse
+from SemanticAnalysis import analysis
 
 #TEMPORARY INPUT UNTIL REPL IS COMPLETED
 input = open("test.txt", "r")
@@ -20,3 +21,10 @@ tokenStream = scanner(input)
 #Step 2, parser
 AST = parse(tokenStream)
 #print(ASTtostr(AST))
+
+#Step 3, semantic analysis
+analysis = analysis(AST)
+#a dictionary of each variable with its type and slot in memory
+#print(analysis.symbols)
+#how many slots the whole program uses
+#print(analysis.slots)
