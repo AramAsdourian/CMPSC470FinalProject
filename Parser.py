@@ -5,6 +5,7 @@
 # Description:
 # implements the parser for the calc language
 ################################################################################
+import ASTclass as AST
 
 
 # grammar of calculator
@@ -39,51 +40,8 @@ class ParseError(Exception):
     def __str__(self):
         return ("PARSE ERROR on line " + str(self.line) + ": expected " + self.expecting + " but found " + self.found)
 
-#custom nodes for the AST
-class printNode:
-    def __init__(self, value, line):
-        self.value = value
-        self.line = line
-        self.slot = None
 
-class assignNode:
-    def __init__(self, var, value, line):
-        self.var = var
-        self.value = value
-        self.line = line
-
-class equationNode:
-    def __init__(self, value, line):
-        self.value = value
-        self.line = line
-
-class numberNode:
-    def __init__(self, value, line):
-        self.value = value
-        self.line =  line
-        if type(value) == int:
-            self.type = "INT"
-        elif type(value) == float:
-            self.type = "FLOAT"
-
-
-class variableNode:
-    def __init__(self, var, line):
-        self.var = var
-        self.line = line
-        self.type = None
-        self.slot = None
-
-class operationNode:
-    def __init__(self, operation, left, right, line):
-        self.operation = operation
-        self.left = left
-        self.right = right
-        self.line = line
-        self.type = None
-
-
-#parser class
+# parser class
 class parser:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -133,7 +91,7 @@ class parser:
         #finally prioritize creating nodes for add and subtract
         while self.peek().type in ("ADD", "SUBTRACT"):
             operation = self.next()
-            left = operationNode(operation.data, left, self.term(), operation.line)
+            left = AST.operationNode(operation.data, left, self.term(), operation.line)
         return left
 
     def term(self):
@@ -143,7 +101,7 @@ class parser:
         #next prioritize creating nodes for multiply and divide
         while self.peek().type in ("MULTIPLY", "DIVIDE"):
             operation = self.next()
-            left = operationNode(operation.data, left, self.factor(), operation.line)
+            left = AST.operationNode(operation.data, left, self.factor(), operation.line)
         return left
 
     def factor(self):
@@ -151,13 +109,13 @@ class parser:
         token = self.peek()
         if token.type == "INT":
             self.next()
-            return numberNode(int(token.data), token.line)
+            return AST.numberNode(int(token.data), token.line)
         if token.type == "FLOAT":
             self.next()
-            return numberNode(float(token.data), token.line)
+            return AST.numberNode(float(token.data), token.line)
         if token.type == "VARIABLE":
             self.next()
-            return variableNode(token.data, token.line)
+            return AST.variableNode(token.data, token.line)
 
         #recursively call equation again on anything in parenthesis since that takes precedance
         if token.type == "LEFTPARENTHESIS":
@@ -186,7 +144,7 @@ class parser:
             self.expect("SEMICOLON", "';'")
 
             #return the printnode with the equation subtree that is being printed
-            return printNode(value, token.line)
+            return AST.printNode(value, token.line)
 
         #if the token is VARIABLE and the next token is ASSIGNMENT, it is a assignment line
         #get the var being assigned and the value being assigned to it and check for semicolon
@@ -197,7 +155,7 @@ class parser:
             self.expect("SEMICOLON", "';'")
 
             #return the asignnode with the var and value subtrees
-            return assignNode(var.data, value, var.line)
+            return AST.assignNode(var.data, value, var.line)
 
         #if tht token is INT, FLOAT. LEFTPARENTHESIS, or a VARIABLE that failed the assignment check above, it is a equation line
         # get the value of equation and check for semicolon
@@ -206,7 +164,7 @@ class parser:
             self.expect("SEMICOLON", "';'")
 
             #return equationNode with the equation subtree
-            return equationNode(value, token.line)
+            return AST.equationNode(value, token.line)
 
         #if all previous checks failed, raise a parseError
         raise ParseError(token.line, "PRINT, INT, FLOAT, VARIABLE, LEFTPARENTHESIS", token.data)
@@ -221,16 +179,16 @@ def ASTtostr(node, depth=0):
     pad = "  " * depth
     if isinstance(node, list):
         return "\n".join(ASTtostr(s, depth) for s in node)
-    if isinstance(node, printNode):
+    if isinstance(node, AST.printNode):
         return f"{pad}Print\n" + ASTtostr(node.value, depth + 1)
-    if isinstance(node, assignNode):
+    if isinstance(node, AST.assignNode):
         return f"{pad}Assign {node.var}\n" + ASTtostr(node.value, depth + 1)
-    if isinstance(node, equationNode):
+    if isinstance(node, AST.equationNode):
         return f"{pad}Equation\n" + ASTtostr(node.value, depth + 1)
-    if isinstance(node, numberNode):
+    if isinstance(node, AST.numberNode):
         return f"{pad}Number {node.value}\n"
-    if isinstance(node, variableNode):
+    if isinstance(node, AST.variableNode):
         return f"{pad}Variable {node.var}\n"
-    if isinstance(node, operationNode):
+    if isinstance(node, AST.operationNode):
         return f"{pad}Operation {node.operation}\n" + ASTtostr(node.left, depth + 1) + ASTtostr(node.right, depth + 1)
     return f"{pad}?"
