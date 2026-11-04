@@ -24,7 +24,7 @@ AST = parse(tokenStream)
 
 #Step 3, semantic analysis
 analysis = analysis(AST)
-#a dictionary of each variable with its type and slot in memory
+#a dictionary of each variable with its type and slot in symbol table
 #print(analysis.symbols)
 #how many slots the whole program uses
 #print(analysis.slots)
