@@ -9,6 +9,7 @@
 from Scanner import scanner
 from Parser import ASTtostr, parse
 from SemanticAnalysis import analysis
+from CodeGen import generate, listing
 
 #TEMPORARY INPUT UNTIL REPL IS COMPLETED
 input = open("test.txt", "r")
@@ -28,3 +29,8 @@ analysis = analysis(AST)
 #print(analysis.symbols)
 #how many slots the whole program uses
 #print(analysis.slots)
+
+# Step 4, code generation
+code = generate(AST)
+#print("\nCode Gen Test:")
+#print(listing(code))
