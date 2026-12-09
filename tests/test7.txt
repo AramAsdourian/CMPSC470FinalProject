@@ -1,0 +1,5 @@
+x = 10;
+a = 3;
+b = a * a;
+print b;
+print b - x;

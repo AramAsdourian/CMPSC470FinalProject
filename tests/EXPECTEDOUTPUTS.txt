@@ -1,0 +1,31 @@
+test1: 
+LEXICAL ERROR on line 1: invalid character '&'
+
+test2:
+PARSE ERROR on line 1: expected ) but found ;
+
+test3:
+SEMANTIC ERROR on line 1: 'y' is used before assignment
+
+test4:
+RUNTIME ERROR on line 1: division by zero
+
+test5:
+10
+
+test6:
+14
+2
+15.0
+25.0
+84
+2
+
+test7:
+9
+-1
+
+test8:
+3.0
+3.5
+6.25
