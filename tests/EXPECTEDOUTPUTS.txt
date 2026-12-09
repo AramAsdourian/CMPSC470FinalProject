@@ -11,21 +11,21 @@ test4:
 RUNTIME ERROR on line 1: division by zero
 
 test5:
-10
+>>> OUTPUT: 10
 
 test6:
-14
-2
-15.0
-25.0
-84
-2
+>>> OUTPUT: 14
+>>> OUTPUT: 2
+>>> OUTPUT: 15.0
+>>> OUTPUT: 25.0
+>>> OUTPUT: 84
+>>> OUTPUT: 2
 
 test7:
-9
--1
+>>> OUTPUT: 9
+>>> OUTPUT: -1
 
 test8:
-3.0
-3.5
-6.25
+>>> OUTPUT: 3.0
+>>> OUTPUT: 3.5
+>>> OUTPUT: 6.25
