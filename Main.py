@@ -29,37 +29,44 @@ def runFile(filename):
     #Step 1, scanner
     try:
         tokenStream = scanner(file)
+        print("----------STAGE 1: SCANNER | OUTPUT : TOKEN STREAM----------")
+        print(tokenStream)
     except lexicalError as e:
         print(e)
         return
-    #print(tokenStream)
+
 
     #Step 2, parser
     try:
         AST = parse(tokenStream)
+        print("----------STAGE 2: PARSER | OUTPUT : AST----------")
+        print(ASTtostr(AST))
     except ParseError as e:
         print(e)
         return
-    #print(ASTtostr(AST))
+
 
     #Step 3, semantic analysis
     try:
         analyser = analysis(AST)
+        # a dictionary of each variable with its type and slot in symbol table
+        print("----------STAGE 3: ANALYSIS | OUTPUT : SYMBOL TABLE----------")
+        print("symbol table: ", analyser.symbols)
+        # how many slots the whole program uses
+        # print(analyser.slots)
     except semanticError as e:
         print(e)
         return
-    #a dictionary of each variable with its type and slot in symbol table
-    #print(analyser.symbols)
-    #how many slots the whole program uses
-    #print(analyser.slots)
+
 
     # Step 4, code generation
     code = generate(AST)
     #print("\nCode Gen Test:")
-    #print(listing(code))
+    print("----------STAGE 4: CODE GENERATION | OUTPUT : BYTECODE----------")
+    print( listing(code))
 
     # Step 5, virtual machine
-    print("\nRunning the program in the virtual machine:\n")
+    print("----------STAGE 5: VIRTUAL MACHINE | OUTPUT : STACK----------")
     try:
         run(code, trace=True)
     except ZeroDivisionError as e:
