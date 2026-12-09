@@ -69,6 +69,9 @@ def runFile(filename):
     print("----------STAGE 5: VIRTUAL MACHINE | OUTPUT : STACK----------")
     try:
         run(code, trace=True)
+        
+        print("----------FINAL OUTPUT----------")
+        run(code, trace=False)
     except ZeroDivisionError as e:
         print(e)
 
